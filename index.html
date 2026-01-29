@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucks2Bar - Income & Expense Tracker</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .month-input-group {
+            margin-bottom: 1rem;
+        }
+        
+        .month-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #495057;
+        }
+        
+        .currency-input-wrapper {
+            position: relative;
+        }
+        
+        .currency-symbol {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .currency-input {
+            padding-left: 28px;
+        }
+        
+        .section-title {
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        #chartCanvas {
+            max-height: 500px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 500px;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .month-input-group {
+                margin-bottom: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <header class="text-center mb-4">
+            <h1 class="display-4 mb-2">Bucks2Bar</h1>
+            <p class="lead text-muted">Track Your Income & Expenses</p>
+        </header>
+        
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button" role="tab" aria-controls="data" aria-selected="true">
+                    Data
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart" type="button" role="tab" aria-controls="chart" aria-selected="false">
+                    Chart
+                </button>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabsContent">
+            <!-- Data Tab -->
+            <div class="tab-pane fade show active" id="data" role="tabpanel" aria-labelledby="data-tab">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <!-- Income Section -->
+                        <h3 class="section-title text-success">Income</h3>
+                        <div class="row" id="incomeInputs">
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">January</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="jan" placeholder="0.00" step="0.01" min="0" value="750">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">February</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="feb" placeholder="0.00" step="0.01" min="0" value="820">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">March</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="mar" placeholder="0.00" step="0.01" min="0" value="650">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">April</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="apr" placeholder="0.00" step="0.01" min="0" value="900">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">May</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="may" placeholder="0.00" step="0.01" min="0" value="780">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">June</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="jun" placeholder="0.00" step="0.01" min="0" value="550">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">July</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="jul" placeholder="0.00" step="0.01" min="0" value="950">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">August</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="aug" placeholder="0.00" step="0.01" min="0" value="700">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">September</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="sep" placeholder="0.00" step="0.01" min="0" value="850">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">October</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="oct" placeholder="0.00" step="0.01" min="0" value="600">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">November</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="nov" placeholder="0.00" step="0.01" min="0" value="880">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">December</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input income-input" data-month="dec" placeholder="0.00" step="0.01" min="0" value="720">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Expenses Section -->
+                        <h3 class="section-title text-danger">Expenses</h3>
+                        <div class="row" id="expenseInputs">
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">January</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="jan" placeholder="0.00" step="0.01" min="0" value="450">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">February</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="feb" placeholder="0.00" step="0.01" min="0" value="520">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">March</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="mar" placeholder="0.00" step="0.01" min="0" value="380">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">April</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="apr" placeholder="0.00" step="0.01" min="0" value="650">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">May</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="may" placeholder="0.00" step="0.01" min="0" value="490">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">June</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="jun" placeholder="0.00" step="0.01" min="0" value="320">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">July</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="jul" placeholder="0.00" step="0.01" min="0" value="720">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">August</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="aug" placeholder="0.00" step="0.01" min="0" value="430">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">September</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="sep" placeholder="0.00" step="0.01" min="0" value="580">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">October</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="oct" placeholder="0.00" step="0.01" min="0" value="360">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">November</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="nov" placeholder="0.00" step="0.01" min="0" value="610">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 month-input-group">
+                                <label class="month-label">December</label>
+                                <div class="currency-input-wrapper">
+                                    <span class="currency-symbol">R</span>
+                                    <input type="number" class="form-control currency-input expense-input" data-month="dec" placeholder="0.00" step="0.01" min="0" value="470">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <button class="btn btn-outline-danger" id="clearAllBtn">
+                                Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chart Tab -->
+            <div class="tab-pane fade" id="chart" role="tabpanel" aria-labelledby="chart-tab">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-center mb-4">Income vs Expenses</h3>
+                        <div class="chart-container">
+                            <canvas id="chartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- App JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
