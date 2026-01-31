@@ -169,6 +169,27 @@ document.getElementById('chart-tab').addEventListener('shown.bs.tab', function()
     initChart();
 });
 
+// Download chart as PNG
+document.getElementById('downloadChartBtn').addEventListener('click', function() {
+    if (!myChart) {
+        alert('Please generate the chart first by switching to the Chart tab.');
+        return;
+    }
+    
+    // Get the chart as base64 image
+    const imageUrl = myChart.toBase64Image();
+    
+    // Create a temporary link element
+    const link = document.createElement('a');
+    link.href = imageUrl;
+    link.download = `bucks2bar-chart-${new Date().toISOString().split('T')[0]}.png`;
+    
+    // Trigger the download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+});
+
 // Load saved data on page load
 window.addEventListener('DOMContentLoaded', function() {
     loadData();
